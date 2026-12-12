@@ -3,6 +3,8 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
 <title>CARE-KM Gold-40 블라인드 채점</title>
 <script>
 /* 정적 페이지용 설정 — GitHub Pages 에서 열린다 */
@@ -16,6 +18,7 @@ window.G40_API_URL = "https://script.google.com/macros/s/AKfycby9SVXKKJh0AN5bteZ
   --teal:#0F766E; --teal-dark:#0B5F58; --teal-50:#F0FDFA; --teal-100:#CCFBF1;
   --dark:#1B4332; --amber:#B45309; --red:#B91C1C; --gray:#64748B;
   --doc-fs:16px;
+  --topbar-h:52px; --mobar-h:52px;
   --r:12px; --shadow:0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.05);
 }
 *{box-sizing:border-box}
@@ -31,10 +34,14 @@ input,textarea,select{font-family:inherit;color:inherit}
 
 /* ---------- 상단 바 ---------- */
 .topbar{
-  height:52px; display:flex; align-items:center; gap:12px; padding:0 14px;
+  height:var(--topbar-h); display:flex; align-items:center; gap:12px; padding:0 14px;
   background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30;
 }
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .btxt{min-width:0}
+.t-short{display:none}
+.bi{display:none}
+.rsum{display:none}
 .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--dark));
   color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;letter-spacing:-.03em}
 .topbar h1{font-size:14px;margin:0;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,32 +188,109 @@ mark.cur{background:#F59E0B;color:#fff}
 /* mobile */
 .mobar{display:none}
 @media (max-width:1080px){
+  /* body 높이 100%면 sticky 기준 상자가 화면 높이로 끊긴다 → 문서 전체 높이로 */
+  html,body{height:auto}
+  body{min-height:100%}
   .app{display:block;height:auto}
   .side{display:none}
-  .doc{display:none;padding:14px 14px 100px}
+  .doc{display:none;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
   .score{width:auto;min-width:0;border-left:0;display:none}
   body.tab-doc .doc{display:block}
-  body.tab-score .score{display:flex;height:calc(100vh - 52px - 52px)}
-  .mobar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:25}
-  .mobar select{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:12.5px;background:#FBFDFE}
-  .mtabs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
-  .mtabs button{border:0;background:#fff;padding:8px 12px;font-size:12px;color:var(--ink2)}
+  body.tab-score .score{display:flex;height:calc(100vh - var(--topbar-h) - var(--mobar-h))}
+  @supports (height:100dvh){
+    body.tab-score .score{height:calc(100dvh - var(--topbar-h) - var(--mobar-h))}
+  }
+
+  /* 상단 sticky 바: 논문 선택 + 원문/채점 */
+  .mobar{display:flex;gap:8px;align-items:center;padding:6px 12px;background:#fff;
+    border-bottom:1px solid var(--line);position:sticky;top:var(--topbar-h);z-index:25}
+  .mobar select{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;
+    padding:0 8px;font-size:13px;background:#FBFDFE}
+  .mtabs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+  .mtabs button{border:0;background:#fff;min-height:40px;padding:0 14px;font-size:13px;color:var(--ink2)}
   .mtabs button.on{background:var(--dark);color:#fff;font-weight:600}
-  .item{grid-template-columns:26px 1fr 18px;gap:4px 6px}
-  .item .scale{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:2px 0 4px}
-  .sbtn{min-width:0;padding:8px 2px;font-size:12px}
+
+  /* 채점자 바: 2행 → 이름 등록 뒤에는 요약 배지 1행으로 접힘 */
+  .raterbar{padding:8px 12px;gap:6px;flex-wrap:wrap;row-gap:6px}
+  .raterbar .seg button{min-height:40px;padding:8px 12px;font-size:13px}
+  .raterbar input{flex:1 1 140px;min-height:40px;padding:8px 10px;font-size:13px}
+  .raterbar #rset{min-height:40px;padding:8px 14px;font-size:13px}
+  body.rbar-compact .raterbar{gap:8px;flex-wrap:nowrap}
+  body.rbar-compact .raterbar .seg,
+  body.rbar-compact .raterbar input,
+  body.rbar-compact .raterbar #rset{display:none}
+  body.rbar-compact .rsum{display:flex;flex:1;min-width:0;align-items:center;gap:8px}
+  .rsum .rg{flex:none;background:var(--teal);color:#fff;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700}
+  .rsum .rn{flex:1;min-width:0;font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rsum .rgoal{flex:none;font-size:11.5px;color:var(--mute)}
+  .rsum button{flex:none;min-height:36px;padding:6px 12px;border:1px solid var(--line);background:#fff;
+    border-radius:9px;font-size:12px;color:var(--ink2)}
+
+  /* 채점 항목: 항목명 아래 4버튼 한 줄, 터치 높이 44px */
+  .item{grid-template-columns:26px 1fr 24px;gap:6px;padding:6px 6px 8px}
+  .item .lab{white-space:normal;line-height:1.35;font-size:12.5px}
+  .item .qbtn{width:24px;height:24px;font-size:11px}
+  .item .scale{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0}
+  .sbtn{min-width:0;min-height:44px;padding:8px 2px;font-size:12.5px;border-radius:9px;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .sbtn.na{font-size:11.5px}
+  .obtn{min-height:40px;padding:8px 12px;font-size:12px;touch-action:manipulation}
+  .discrow .dl{font-size:12px}
+  .discrow .opts{gap:6px}
+  .notebox textarea{min-height:76px;font-size:13px}
+
+  /* 본문·하단 바 */
+  .score .inner{padding:10px 12px 20px}
+  .progbox{padding:8px 12px 4px}
+  .curpaper{margin:6px 12px 2px}
+  .navbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:58px;gap:8px}
+  .navbar .btn{min-height:44px;font-size:13px}
+  .savestate{font-size:10.5px}
   .topbar .sub{display:none}
   .gate{align-items:flex-start;padding-top:18px}
+  .gate .box{padding:18px 16px}
+  .drawer{width:min(420px,100vw)}
+  .drawer .dh{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .drawer .db{padding:14px;overflow-x:hidden;overflow-wrap:anywhere}
+  .modal{width:min(400px,calc(100vw - 32px));padding:18px}
+  mark{scroll-margin-top:calc(var(--topbar-h) + var(--mobar-h) + 24px)}
 }
 @media (max-width:600px){
-  #btnExport{display:none}
-  .topbar{gap:6px;padding:0 10px}
+  :root{--topbar-h:56px}
+  .topbar{gap:8px;padding:0 10px}
+  .topbar h1{font-size:13px;letter-spacing:-.02em}
+  .t-full{display:none}
+  .t-short{display:inline}
   .pill.blind{display:none}
+  .pill.b{padding:4px 9px;min-height:26px}
+  .raterbar .seg{width:100%}
+  .raterbar .seg button{flex:1}
+  .ibtn{display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;min-width:38px;padding:0;border-radius:10px;font-size:15px;line-height:1;
+    touch-action:manipulation}
+  .ibtn .bt{display:none}
+  .ibtn .bi{display:inline;font-size:15px}
 }
 @media (max-width:520px){
-  .topbar h1{font-size:12.5px}
-  .doc{padding:12px}
+  .doc{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
   .doc h2{font-size:16px}
+  .kw{font-size:11.5px}
+  .crumb{gap:5px}
+  .crumb .ghost{min-height:34px;display:inline-flex;align-items:center}
+  /* 원문 도구줄: 1행 검색(전체 폭) / 2행 글자크기·채점하기 */
+  .dtool{padding:8px;gap:6px}
+  .dtool .sbox{flex:1 1 100%;min-width:0;flex-wrap:wrap;row-gap:4px}
+  .dtool .sbox input{flex:1 1 120px;min-width:0;font-size:13px}
+  .dtool .cnt{min-width:38px;font-size:11px}
+  .dtool .iconbtn{width:36px;height:36px;font-size:13px}
+  .dtool #jumpScore{min-height:36px;padding:0 14px;margin-left:auto;font-size:12px}
+  .secCard{padding:12px 14px}
+  .absCard{padding:12px 14px}
+  .gno{font-size:10.5px}
+}
+@media (max-width:400px){
+  .mtabs button{padding:0 11px}
+  .rsum button{padding:6px 9px}
 }
 </style>
 </head>
@@ -215,16 +299,16 @@ mark.cur{background:#F59E0B;color:#fff}
 <div class="topbar">
   <div class="brand">
     <div class="logo">S&amp;R</div>
-    <div>
-      <h1>CARE-KM Gold-40 · 블라인드 채점</h1>
+    <div class="btxt">
+      <h1><span class="t-full">CARE-KM Gold-40 · 블라인드 채점</span><span class="t-short">Gold-40 블라인드 채점</span></h1>
       <div class="sub">인간 전문가 2인 · CARE 30항목 · 40편</div>
     </div>
   </div>
   <div class="spacer"></div>
   <span class="pill blind" title="이 화면과 원문에는 AI 채점 결과가 없습니다">● 블라인드</span>
-  <span class="pill b" id="topProg">0 / 40</span>
-  <button class="ghost" id="btnExport" title="Rater A·B 응답을 analyze_gold40.py 호환 형식(채점_30항목·이산필드)으로 내보냅니다">분석용 시트</button>
-  <button class="ghost" id="btnGuideAll">채점 안내</button>
+  <span class="pill b" id="topProg" title="완료 편수">0 / 40</span>
+  <button class="ghost ibtn" id="btnExport" title="Rater A·B 응답을 analyze_gold40.py 호환 형식(채점_30항목·이산필드)으로 내보냅니다" aria-label="분석용 시트 내보내기"><span class="bi">⤓</span><span class="bt">분석용 시트</span></button>
+  <button class="ghost ibtn" id="btnGuideAll" aria-label="채점 안내" title="채점 안내"><span class="bi">?</span><span class="bt">채점 안내</span></button>
 </div>
 
 <div class="mobar">
@@ -257,7 +341,13 @@ mark.cur{background:#F59E0B;color:#fff}
 
   <!-- 우: 채점 -->
   <section class="score" id="score">
-    <div class="raterbar">
+    <div class="raterbar" id="raterbar">
+      <div class="rsum" id="rsum">
+        <span class="rg" id="rsumKey">Rater A</span>
+        <span class="rn" id="rsumName">이름</span>
+        <span class="rgoal" id="rsumGoal"></span>
+        <button id="rsumEdit" type="button">변경</button>
+      </div>
       <div class="seg" id="segRater">
         <button data-k="A">Rater A</button>
         <button data-k="B">Rater B</button>
@@ -747,6 +837,8 @@ function renderProgress(){
   $('progText').textContent = done + ' / ' + S.papers.length + ' 편 완료';
   $('progCells').textContent = filled + ' / ' + total + ' 항목';
   $('topProg').textContent = done + ' / ' + S.papers.length;
+  refreshMobileSelect();
+  if ($('rsumGoal')) $('rsumGoal').textContent = done + '/' + S.papers.length;
 }
 
 /* ---------------- 채점자 ---------------- */
@@ -755,6 +847,7 @@ function markRater(){
     b.classList.toggle('on', b.getAttribute('data-k') === S.raterKey);
   });
   showGate(!S.raterKey);
+  updateRaterBar();
 }
 function showGate(on){
   $('gate').classList.toggle('hide', !on);
@@ -795,6 +888,8 @@ function loadState(silent){
     S.disc = st.disc || {};
     S.discNotes = st.discNotes || {};
     showGate(false);
+    rbarOpen = false;
+    updateRaterBar();
     try { localStorage.setItem('g40.rater', S.raterKey); } catch(e){}
     var target = S.cur;
     if (!silent || !target || paperStatus(target).done) target = firstUnfinished() || target;
@@ -893,12 +988,34 @@ function openDrawer(){ $('backdrop').classList.add('on'); $('drawer').classList.
 function closeDrawer(){ $('backdrop').classList.remove('on'); $('drawer').classList.remove('on'); }
 
 /* ---------------- 모바일 ---------------- */
+var rbarOpen = false;
+function isNarrow(){ return window.matchMedia('(max-width:1080px)').matches; }
+function updateRaterBar(){
+  var compact = isNarrow() && !!S.raterKey && !!S.raterName && !rbarOpen;
+  document.body.classList.toggle('rbar-compact', compact);
+  if ($('rsumKey')) $('rsumKey').textContent = S.raterKey ? ('Rater ' + S.raterKey) : '채점자';
+  if ($('rsumName')) $('rsumName').textContent = S.raterName || '이름을 등록하세요';
+}
+function mobileSelectLabel(p){
+  var st = paperStatus(p.g);
+  return (st.done ? '✓ ' : '') + p.g + ' · ' + p.t.slice(0, 34);
+}
 function buildMobileSelect(){
   var sel = $('mSel');
   sel.innerHTML = S.papers.map(function(p){
-    return '<option value="' + p.g + '">' + p.g + ' · ' + esc(p.t.slice(0, 34)) + '</option>';
+    return '<option value="' + p.g + '">' + esc(mobileSelectLabel(p)) + '</option>';
   }).join('');
   sel.onchange = function(){ openPaper(sel.value); setTab('doc'); };
+}
+function refreshMobileSelect(){
+  var sel = $('mSel');
+  if (!sel || !S.papers.length) return;
+  Array.prototype.forEach.call(sel.options, function(op){
+    var p = null;
+    S.papers.forEach(function(x){ if (x.g === op.value) p = x; });
+    if (p) op.text = mobileSelectLabel(p);
+  });
+  syncMobileSelect();
 }
 function syncMobileSelect(){ if (S.cur) $('mSel').value = S.cur; }
 function setTab(t){
@@ -922,6 +1039,7 @@ Array.prototype.forEach.call($('segRater').querySelectorAll('button'), function(
   b.onclick = function(){
     var k = b.getAttribute('data-k');
     if (S.raterKey === k) return;
+    rbarOpen = false; updateRaterBar();
     if (S.raterKey) flushPaper();
     S.raterKey = k;
     if (S.raterName) run('claimRater', [k, S.raterName], function(res){
@@ -951,6 +1069,12 @@ $('rset').onclick = function(){
   });
 };
 $('rname').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('rset').click(); });
+$('rsumEdit').onclick = function(){
+  rbarOpen = true; updateRaterBar();
+  var n = $('rname'); if (n) { n.focus(); n.select(); }
+};
+window.addEventListener('resize', updateRaterBar);
+window.addEventListener('orientationchange', updateRaterBar);
 $('gateGo').onclick = function(){ closeDrawer(); setTab('score'); };
 $('btnPrev').onclick = function(){ move(-1); };
 $('btnNext').onclick = function(){ move(1); };
@@ -965,9 +1089,10 @@ $('btnExport').onclick = function(){
 };
 function doExport(){
   var b = $('btnExport');
-  b.disabled = true; b.textContent = '내보내는 중…';
+  var btx = b.querySelector('.bt') || b;
+  b.disabled = true; btx.textContent = '내보내는 중…';
   run('exportAnalysisXlsx', [['A','B']], function(res){
-    b.disabled = false; b.textContent = '분석용 시트';
+    b.disabled = false; btx.textContent = '분석용 시트';
     var files = (res && res.files) || [];
     if (!files.length) { ask({ title: '내보낼 응답이 없습니다', msg: '아직 저장된 채점 응답이 없습니다.', cancel: false }); return; }
     $('drawerTitle').textContent = '분석용 시트 내보내기 완료';
@@ -977,7 +1102,7 @@ function doExport(){
     + '<h4>분석</h4><p>내려받은 xlsx로 <code>python3 tools/analyze_gold40.py --raterA &lt;A.xlsx&gt; --raterB &lt;B.xlsx&gt;</code></p>';
     openDrawer();
   }, function(err){
-    b.disabled = false; b.textContent = '분석용 시트';
+    b.disabled = false; btx.textContent = '분석용 시트';
     ask({ title: '내보내기 실패', msg: String(err && err.message ? err.message : err), cancel: false });
   });
 }
