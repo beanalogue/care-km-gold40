@@ -202,12 +202,13 @@ mark.cur{background:#F59E0B;color:#fff}
   }
 
   /* 상단 sticky 바: 논문 선택 + 원문/채점 */
-  .mobar{display:flex;gap:8px;align-items:center;padding:6px 12px;background:#fff;
+  :root{--mobar-h:56px}
+  .mobar{display:flex;gap:8px;align-items:center;height:var(--mobar-h);padding:0 12px;background:#fff;
     border-bottom:1px solid var(--line);position:sticky;top:var(--topbar-h);z-index:25}
-  .mobar select{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;
+  .mobar select{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;
     padding:0 8px;font-size:13px;background:#FBFDFE}
   .mtabs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
-  .mtabs button{border:0;background:#fff;min-height:40px;padding:0 14px;font-size:13px;color:var(--ink2)}
+  .mtabs button{border:0;background:#fff;min-height:44px;padding:0 14px;font-size:13px;color:var(--ink2)}
   .mtabs button.on{background:var(--dark);color:#fff;font-weight:600}
 
   /* 채점자 바: 2행 → 이름 등록 뒤에는 요약 배지 1행으로 접힘 */
@@ -223,18 +224,18 @@ mark.cur{background:#F59E0B;color:#fff}
   .rsum .rg{flex:none;background:var(--teal);color:#fff;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700}
   .rsum .rn{flex:1;min-width:0;font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rsum .rgoal{flex:none;font-size:11.5px;color:var(--mute)}
-  .rsum button{flex:none;min-height:36px;padding:6px 12px;border:1px solid var(--line);background:#fff;
+  .rsum button{flex:none;min-height:40px;padding:6px 12px;border:1px solid var(--line);background:#fff;
     border-radius:9px;font-size:12px;color:var(--ink2)}
 
   /* 채점 항목: 항목명 아래 4버튼 한 줄, 터치 높이 44px */
-  .item{grid-template-columns:26px 1fr 24px;gap:6px;padding:6px 6px 8px}
+  .item{grid-template-columns:26px 1fr 32px;gap:6px;padding:6px 6px 8px}
   .item .lab{white-space:normal;line-height:1.35;font-size:12.5px}
-  .item .qbtn{width:24px;height:24px;font-size:11px}
+  .item .qbtn{width:32px;height:32px;font-size:12px}
   .item .scale{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0}
   .sbtn{min-width:0;min-height:44px;padding:8px 2px;font-size:12.5px;border-radius:9px;
     touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .sbtn.na{font-size:11.5px}
-  .obtn{min-height:40px;padding:8px 12px;font-size:12px;touch-action:manipulation}
+  .obtn{min-height:42px;padding:8px 12px;font-size:12px;touch-action:manipulation}
   .discrow .dl{font-size:12px}
   .discrow .opts{gap:6px}
   .notebox textarea{min-height:76px;font-size:13px}
@@ -251,6 +252,7 @@ mark.cur{background:#F59E0B;color:#fff}
   .gate .box{padding:18px 16px}
   .drawer{width:min(420px,100vw)}
   .drawer .dh{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .drawer .dh .iconbtn{width:40px;height:40px;font-size:14px}
   .drawer .db{padding:14px;overflow-x:hidden;overflow-wrap:anywhere}
   .modal{width:min(400px,calc(100vw - 32px));padding:18px}
   mark{scroll-margin-top:calc(var(--topbar-h) + var(--mobar-h) + 24px)}
@@ -266,7 +268,7 @@ mark.cur{background:#F59E0B;color:#fff}
   .raterbar .seg{width:100%}
   .raterbar .seg button{flex:1}
   .ibtn{display:inline-flex;align-items:center;justify-content:center;
-    width:38px;height:38px;min-width:38px;padding:0;border-radius:10px;font-size:15px;line-height:1;
+    width:40px;height:40px;min-width:40px;padding:0;border-radius:10px;font-size:16px;line-height:1;
     touch-action:manipulation}
   .ibtn .bt{display:none}
   .ibtn .bi{display:inline;font-size:15px}
@@ -276,14 +278,14 @@ mark.cur{background:#F59E0B;color:#fff}
   .doc h2{font-size:16px}
   .kw{font-size:11.5px}
   .crumb{gap:5px}
-  .crumb .ghost{min-height:34px;display:inline-flex;align-items:center}
+  .crumb .ghost{min-height:38px;display:inline-flex;align-items:center}
   /* 원문 도구줄: 1행 검색(전체 폭) / 2행 글자크기·채점하기 */
   .dtool{padding:8px;gap:6px}
   .dtool .sbox{flex:1 1 100%;min-width:0;flex-wrap:wrap;row-gap:4px}
   .dtool .sbox input{flex:1 1 120px;min-width:0;font-size:13px}
   .dtool .cnt{min-width:38px;font-size:11px}
-  .dtool .iconbtn{width:36px;height:36px;font-size:13px}
-  .dtool #jumpScore{min-height:36px;padding:0 14px;margin-left:auto;font-size:12px}
+  .dtool .iconbtn{width:40px;height:40px;font-size:13px}
+  .dtool #jumpScore{min-height:40px;padding:0 14px;margin-left:auto;font-size:12px}
   .secCard{padding:12px 14px}
   .absCard{padding:12px 14px}
   .gno{font-size:10.5px}
