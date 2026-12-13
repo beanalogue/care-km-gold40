@@ -55,6 +55,19 @@ input,textarea,select{font-family:inherit;color:inherit}
 .ghost:hover{border-color:#CBD5E1;background:#F8FAFC}
 .ghost.on{background:var(--teal);border-color:var(--teal);color:#fff}
 
+/* ---------- 원문 PDF 버튼 ---------- */
+.pdfrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 13px}
+.pdfbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;min-height:40px;
+  border:1px solid var(--teal-100);background:var(--teal-50);color:var(--teal-dark);
+  border-radius:10px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;
+  -webkit-tap-highlight-color:transparent}
+.pdfbtn:hover{background:#fff;border-color:var(--teal);box-shadow:var(--shadow)}
+.pdfbtn:active{background:var(--teal);border-color:var(--teal);color:#fff}
+.pdfbtn .pi{font-size:14px;line-height:1}
+.pdfbtn .ph{font-weight:500;font-size:11px;color:var(--mute);letter-spacing:0}
+.pdfbtn:active .ph{color:#fff;opacity:.85}
+.pdfbtn.none{border-color:var(--line);background:#fff;color:var(--mute);font-weight:500}
+
 /* ---------- 레이아웃 ---------- */
 .app{display:flex;align-items:stretch;height:calc(100vh - 52px)}
 .side{width:252px;min-width:252px;border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
@@ -279,6 +292,11 @@ mark.cur{background:#F59E0B;color:#fff}
   .kw{font-size:11.5px}
   .crumb{gap:5px}
   .crumb .ghost{min-height:38px;display:inline-flex;align-items:center}
+  /* 원문 PDF: 폰에서는 전체 폭 한 줄 버튼(44px 이상) */
+  .pdfrow{margin:2px 0 12px}
+  .pdfbtn{width:100%;justify-content:center;min-height:46px;font-size:13.5px}
+  .pdfbtn .pi{font-size:15px}
+  .pdfbtn .ph{font-size:11px}
   /* 원문 도구줄: 1행 검색(전체 폭) / 2행 글자크기·채점하기 */
   .dtool{padding:8px;gap:6px}
   .dtool .sbox{flex:1 1 100%;min-width:0;flex-wrap:wrap;row-gap:4px}
@@ -623,9 +641,12 @@ function renderDoc(){
     + '<span class="tag">' + esc(p.area) + '</span>'
     + '<span class="tag">' + esc(p.caseType) + '</span>'
     + '<span class="tag">' + esc(p.y) + '</span>'
-    + (p.pdfUrl ? '<a class="ghost" style="text-decoration:none;margin-left:4px" href="' + esc(p.pdfUrl) + '" target="_blank" rel="noopener">원문 PDF 보기 ↗</a>' : '')
     + '</div>'
     + '<h2>' + esc(p.t) + '</h2>'
+    + (p.pdfUrl
+        ? '<div class="pdfrow"><a class="pdfbtn" href="' + esc(p.pdfUrl) + '" target="_blank" rel="noopener"'
+          + ' title="구글 드라이브 원문 PDF (새 탭)">📄 원문 PDF 보기<span class="ph">Google 드라이브 · 새 탭</span></a></div>'
+        : '<div class="pdfrow"><span class="pdfbtn none">원문 PDF 없음</span></div>')
     + (p.kw ? '<div class="kw">중심단어 · ' + esc(p.kw) + '</div>' : '')
     + '<div class="dtool">'
     +   '<div class="sbox"><input id="dq" placeholder="이 논문에서 검색 (예: 사전동의, 순응)" value="' + esc(S.q) + '">'
